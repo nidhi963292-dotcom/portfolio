@@ -12,33 +12,33 @@
 export const YEARS = [
   {
     year: 2021,
-    key: 'Beginning',
-    lines: ['New city', 'New chapter', 'Bigger dreams'],
+    key: 'Foundations',
+    lines: ['KV Sheopur (94.8%)', '10th Standard', 'Science & Logic'],
   },
   {
     year: 2022,
     key: 'Exploration',
-    lines: ['Learned design', 'Found direction'],
+    lines: ['KV MEG Bengaluru', 'Programming Foundations', 'Problem Solving'],
   },
   {
     year: 2023,
-    key: 'Practice',
-    lines: ['Built skills', 'Made projects', 'Kept going'],
+    key: 'Milestone',
+    lines: ['12th Science (81.2%)', 'Joined CMRIT Bengaluru', 'B.E. AI & Data Science'],
   },
   {
     year: 2024,
-    key: 'Growth',
-    lines: ['Real projects', 'Real people', 'Real learning'],
+    key: 'Excellence',
+    lines: ['Dept Topper (9.18)', 'Internal SIH 2024', 'C & Data Structures'],
   },
   {
     year: 2025,
-    key: 'Opportunities',
-    lines: ['Collaborated', 'Solved problems', 'Stepped up'],
+    key: 'Impact',
+    lines: ['Newton School Tech HR', 'Srishti, Odoo & Srujana', 'Empyrict-AI & BTS 2025'],
   },
   {
     year: 2026,
-    key: 'Next chapter',
-    lines: ['Bigger goals', 'More impact', 'Still designing'],
+    key: 'Cloud & AI',
+    lines: ['SmartSplit & ReachInbox', 'Whisperpoll & HirePilot AI', 'UNLOX & Infosys React'],
   },
 ];
 

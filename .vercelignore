@@ -1,0 +1,26 @@
+.git/
+.claude/
+assets_src/
+docs/
+shots/
+tools/
+__pycache__/
+*.mp4
+*.mov
+*.bak
+*.py
+Blank Screen.jpg
+Footer image.jpg
+footer 2nd image.jpg
+Header.jpg
+Gireesh*
+main refrence.jpg
+section *
+welcome to my world.jpg
+all the dots.jpg
+public/media/hero.jpg
+public/media/manifest.json
+public/projects/p0*.png
+public/projects/p1*.png
+public/projects/layout4.json
+public/tools/

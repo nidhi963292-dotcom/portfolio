@@ -1,54 +1,127 @@
-// Scene four's measured geometry — every number read off the supplied
-// reference (section 4 image.jpg, 1600x900), which is the source of truth.
-// The card sprites and the environment plate are cut from that image by
-// tools/extract_s4.py; this module records where each piece goes back.
-//
-// Coordinates are reference-frame pixels. fitCover() maps the frame onto the
-// viewport the way the plate shader does (cover: fill, centre-anchored), so
-// the DOM cards and the canvas can never drift apart.
+// Scene four's geometry & project lineup — strictly the 6 projects from Nidhi's resume.
+// Coordinates are reference-frame pixels (1600x900). fitCover() maps the frame
+// onto the viewport the same way the plate shader does, so canvas and DOM agree.
 
 export const FRAME = [1600, 900];
 
 export const CARDS = [
-  { id: 'p01_timeless', title: 'Timeless Experiences',
-    box: [213, 72, 384, 273], depth: 0.45,
-    tint: [0.309, 0.334, 0.382] },
-  { id: 'p02_game', title: 'More Than A Game',
-    box: [63, 251, 428, 269], depth: 0.25,
-    tint: [0.249, 0.267, 0.295] },
-  { id: 'p03_build', title: 'Build Without Limits',
-    box: [566, 41, 471, 288], depth: 0.6,
-    tint: [0.414, 0.291, 0.291] },
-  { id: 'p04_driven', title: 'Driven by Better Design',
-    box: [998, 95, 460, 377], depth: 0.45,
-    tint: [0.322, 0.278, 0.261] },
-  { id: 'p05_ideas', title: 'Your Ideas In Motion',
-    box: [394, 358, 232, 198], depth: 0.8,
-    tint: [0.39, 0.303, 0.234] },
-  { id: 'p06_sound', title: 'Sound & Second Motion',
-    box: [568, 364, 173, 203], depth: 0.9,
-    tint: [0.336, 0.324, 0.333] },
-  { id: 'p07_food', title: 'Good Food Brighter Moods',
-    box: [698, 366, 211, 204], depth: 1.0,
-    tint: [0.336, 0.243, 0.217] },
-  { id: 'p08_travel', title: 'Travel Explore Belong',
-    box: [844, 370, 195, 206], depth: 0.9,
-    tint: [0.26, 0.32, 0.366] },
-  { id: 'p09_space', title: 'Find Your Space',
-    box: [988, 364, 231, 208], depth: 0.8,
-    tint: [0.336, 0.283, 0.269] },
-  { id: 'p10_play', title: 'Play Create Repeat',
-    box: [1181, 251, 355, 242], depth: 0.3,
-    tint: [0.448, 0.305, 0.235] },
-  { id: 'p11_cleaner', title: 'Designing A Cleaner Tomorrow',
-    box: [118, 467, 345, 243], depth: 0.1,
-    tint: [0.311, 0.339, 0.263] },
-  { id: 'p12_steps', title: 'Small Steps Big Change',
-    box: [1139, 478, 325, 234], depth: 0.1,
-    tint: [0.31, 0.317, 0.302] },
+  {
+    id: '01',
+    shortTitle: 'Empyrict-AI',
+    subtitle: 'Cloud-Native Employee Attrition Prediction Platform',
+    title: 'Empyrict-AI — Cloud-Native Employee Attrition Prediction Platform',
+    tag: 'React 18 · Vite · Node.js · Express.js · Python · Scikit-learn · SMOTE · Groq API · MongoDB Atlas · Microsoft Azure · GitHub Actions',
+    desc: 'Cloud-native employee attrition prediction platform with Random Forest and Logistic Regression models, SMOTE balancing, Groq AI retention recommendations, and automated Azure CI/CD.',
+    bullets: [
+      'Developed attrition prediction models using Random Forest and Logistic Regression, with SMOTE for class imbalance and Groq API for AI-powered retention recommendations.',
+      'Deployed a full-stack application using Azure Static Web Apps for the React frontend and Azure App Service (Linux) for the Express backend.',
+      'Automated deployments using GitHub Actions CI/CD and implemented JWT authentication and environment configuration for production deployment.',
+    ],
+    metrics: 'React 18 · Vite · Node.js · Express.js · Python · Scikit-learn · SMOTE · Groq API · MongoDB Atlas · Microsoft Azure · GitHub Actions',
+    pills: ['Python / ML', 'Microsoft Azure', 'GitHub Actions', 'Groq API'],
+    link: 'https://github.com/nidhi963292-dotcom',
+    box: [250, 78, 350, 200],
+    depth: 0.52,
+    tint: [0.87, 0.11, 0.11],
+  },
+  {
+    id: '02',
+    shortTitle: 'SmartSplit',
+    subtitle: 'AI-Powered Smart Expense Splitting Platform (Vercel & Convex)',
+    title: 'SmartSplit — AI-Powered Smart Expense Splitting Platform',
+    tag: 'Next.js 15 · React 19 · Tailwind CSS · Convex · Clerk · Google Gemini 2.5 Flash · Recharts · Vercel',
+    desc: 'Full-stack expense management platform deployed on Vercel with a reactive Convex serverless backend, Gemini 2.5 Flash receipt scanning, Clerk auth, and Recharts analytics.',
+    bullets: [
+      'Built and deployed a full-stack expense management platform on Vercel, leveraging its managed hosting and GitHub-integrated deployment workflow for production delivery.',
+      'Engineered a reactive serverless backend using Convex for real-time multi-user synchronization, expense tracking, and automated balance settlement.',
+      'Integrated Gemini 2.5 Flash with structured JSON output for receipt scanning and data extraction, and implemented Clerk authentication with interactive spending analytics using Recharts.',
+    ],
+    metrics: 'Next.js 15 · React 19 · Tailwind CSS · Convex · Clerk · Google Gemini 2.5 Flash · Recharts · Vercel',
+    pills: ['Next.js 15', 'Convex', 'Gemini 2.5', 'Vercel'],
+    link: 'https://github.com/nidhi963292-dotcom',
+    box: [1000, 78, 350, 200],
+    depth: 0.52,
+    tint: [0.87, 0.11, 0.11],
+  },
+  {
+    id: '03',
+    shortTitle: 'ReachInbox',
+    subtitle: 'Distributed Email Campaign Scheduler',
+    title: 'ReachInbox — Distributed Email Campaign Scheduler',
+    tag: 'Node.js · Express.js · TypeScript · BullMQ · Redis · Prisma ORM · React',
+    desc: 'Distributed email scheduling system built with BullMQ and Redis ZSETs across five concurrent workers with sliding-window rate limiting, idempotency, and CSV lead parsing.',
+    bullets: [
+      'Developed a distributed email scheduling system using BullMQ and Redis ZSETs, with five concurrent workers for asynchronous task processing.',
+      'Implemented Redis-based sliding-window rate limiting and automatic task rescheduling to handle API throttling and improve scheduling reliability.',
+      'Integrated Prisma ORM, idempotency handling and CSV lead parsing, supporting reliable data processing and duplicate-task prevention.',
+    ],
+    metrics: 'Node.js · Express.js · TypeScript · BullMQ · Redis · Prisma ORM · React',
+    pills: ['BullMQ', 'Redis ZSETs', 'TypeScript', 'Prisma ORM'],
+    link: 'https://github.com/nidhi963292-dotcom',
+    box: [165, 318, 350, 200],
+    depth: 0.30,
+    tint: [0.87, 0.11, 0.11],
+  },
+  {
+    id: '04',
+    shortTitle: 'SmartSplit',
+    subtitle: 'Real-Time Receipts, Balances & Spending Analytics',
+    title: 'SmartSplit — AI-Powered Smart Expense Splitting Platform',
+    tag: 'Next.js 15 · React 19 · Tailwind CSS · Convex · Clerk · Google Gemini 2.5 Flash · Recharts',
+    desc: 'Real-time expense management platform featuring automated expense calculations, debt settlements, structured receipt extraction, and interactive Recharts dashboards.',
+    bullets: [
+      'Built a real-time expense management platform with automated expense calculations, balance tracking, and debt settlements.',
+      'Integrated Google Gemini 2.5 Flash with structured JSON output to extract merchant details, totals, and line items from receipts.',
+      'Implemented real-time multi-user synchronization using Convex and secure Clerk authentication, with interactive spending analytics dashboards using Recharts.',
+    ],
+    metrics: 'Next.js 15 · React 19 · Tailwind CSS · Convex · Clerk · Google Gemini 2.5 Flash · Recharts',
+    pills: ['React 19', 'Gemini 2.5', 'Clerk', 'Recharts'],
+    link: 'https://github.com/nidhi963292-dotcom',
+    box: [1085, 318, 350, 200],
+    depth: 0.30,
+    tint: [0.87, 0.11, 0.11],
+  },
+  {
+    id: '05',
+    shortTitle: 'HirePilot AI',
+    subtitle: 'Agentic Job Discovery & Intelligent Matching Platform',
+    title: 'HirePilot AI — Agentic Job Discovery & Intelligent Matching Platform',
+    tag: 'Python · FastAPI · Next.js · TypeScript · Google Gemini API · Sentence Transformers · PostgreSQL · pgvector · Redis · Celery · Docker',
+    desc: 'AI-powered job discovery platform combining structured LLM resume parsing, semantic embedding matching with pgvector, and a Gemini function-calling career agent.',
+    bullets: [
+      'Developed an AI-powered job discovery platform using LLMs and Pydantic validation to extract structured candidate profiles from resumes with automated retry and failure handling.',
+      'Implemented semantic job search using text embeddings and vector similarity to match candidates with relevant job opportunities.',
+      'Built a Gemini-powered AI agent with function calling for job search, personalized recommendations, and skill gap analysis.',
+    ],
+    metrics: 'Python · FastAPI · Next.js · TypeScript · Google Gemini API · Sentence Transformers · PostgreSQL · pgvector · Redis · Celery · Docker',
+    pills: ['FastAPI', 'pgvector', 'Celery', 'Docker'],
+    link: 'https://github.com/nidhi963292-dotcom',
+    box: [250, 558, 350, 200],
+    depth: 0.14,
+    tint: [0.87, 0.11, 0.11],
+  },
+  {
+    id: '06',
+    shortTitle: 'Whisperpoll AI',
+    subtitle: 'AI-Powered Privacy-Preserving Whistleblowing Platform',
+    title: 'Whisperpoll AI — AI-Powered Privacy-Preserving Whistleblowing Platform',
+    tag: 'Python · FastAPI · REST APIs · SQLite · SQLAlchemy · JavaScript · Google Gemini API · Cryptography',
+    desc: 'Secure grievance reporting platform with anonymous submission, RBAC, Gemini PII risk detection, Fernet/Argon2id/HMAC-SHA256 protection, and SHA-256 hash-chained audit logs.',
+    bullets: [
+      'Developed a secure grievance reporting platform with anonymous incident submission, confidential case tracking, role-based access control (RBAC), and compliance auditing.',
+      'Integrated Google Gemini API and rule-based pattern matching to detect personally identifiable information (PII) and contextual privacy risks, generating risk assessments and suggested redactions.',
+      'Implemented data security mechanisms including Fernet symmetric encryption, Argon2id password hashing, HMAC-SHA256 pseudonymization, JWT authentication, and SHA-256 hash-chained audit logs.',
+    ],
+    metrics: 'Python · FastAPI · REST APIs · SQLite · SQLAlchemy · JavaScript · Google Gemini API · Cryptography',
+    pills: ['FastAPI', 'SQLAlchemy', 'Gemini API', 'Cryptography'],
+    link: 'https://github.com/nidhi963292-dotcom',
+    box: [1000, 558, 350, 200],
+    depth: 0.14,
+    tint: [0.87, 0.11, 0.11],
+  },
 ];
 
-// the central figure: crop box in frame px (his lighting is baked in)
+// the central figure: crop box in frame px (her lighting is baked in)
 export const PERSON = { x: 718, y: 483, w: 160, h: 335 };
 
 // the floor's lit ellipses (centre x, centre y, rx, ry) and the overhead ring,
@@ -63,20 +136,12 @@ export function fitCover(w, h) {
   return { s, ox: (w - FRAME[0] * s) / 2, oy: (h - FRAME[1] * s) / 2 };
 }
 
-// --------------------------------------------------------------------------
-// Portrait is a recomposition, not a crop: cover-fitting a 16:9 amphitheatre
-// to a phone leaves only the centre quarter on screen. The plate still cover-
-// fits (floor, circle and haze survive centred), and a curated set of cards
-// restacks into a column that keeps the reference hierarchy: hero screen up
-// top, the small row over the figure, the two green closers at his feet.
-// Entries: card index -> centre x/y (viewport fractions), width (vw fraction).
-// --------------------------------------------------------------------------
+// Portrait recomposition: clean 2-column grid of all 6 projects above Nidhi
 export const PORTRAIT = new Map([
-  [2, { cx: 0.50, cy: 0.235, w: 0.80 }],   // build
-  [0, { cx: 0.235, cy: 0.385, w: 0.50 }],  // timeless
-  [3, { cx: 0.77, cy: 0.39, w: 0.48 }],    // driven
-  [6, { cx: 0.325, cy: 0.53, w: 0.29 }],   // food
-  [7, { cx: 0.675, cy: 0.53, w: 0.29 }],   // travel
-  [10, { cx: 0.20, cy: 0.815, w: 0.48 }],  // cleaner
-  [11, { cx: 0.80, cy: 0.815, w: 0.48 }],  // steps
+  [0, { cx: 0.27, cy: 0.20, w: 0.43 }],
+  [1, { cx: 0.73, cy: 0.20, w: 0.43 }],
+  [2, { cx: 0.27, cy: 0.37, w: 0.43 }],
+  [3, { cx: 0.73, cy: 0.37, w: 0.43 }],
+  [4, { cx: 0.27, cy: 0.54, w: 0.43 }],
+  [5, { cx: 0.73, cy: 0.54, w: 0.43 }],
 ]);

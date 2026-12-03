@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>GIREESH — Artist · Creative · Storyteller</title>
-<meta name="description" content="Welcome to my world. Portfolio of Gireesh — artist, creative, storyteller.">
+<title>NIDHI — AI &amp; Data Science · Cloud, DevOps &amp; Full-Stack Engineer</title>
+<meta name="description" content="Portfolio of Nidhi — AI & Data Science undergraduate (9.18 CGPA, Department Topper) at CMRIT Bengaluru with hands-on experience in AI/ML, Microsoft Azure, Vercel, GitHub Actions CI/CD, and full-stack engineering.">
+<meta name="keywords" content="Nidhi, AI Engineer, Data Science, Machine Learning, Cloud Deployment, Microsoft Azure, Vercel, GitHub Actions, CI/CD, Linux, Python, Java, FastAPI, Next.js, React, Node.js, Redis, BullMQ, Convex, PostgreSQL, pgvector, Docker, CMRIT, Bengaluru">
 <meta name="theme-color" content="#000000">
 
 <link rel="preload" href="public/fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin>
@@ -18,77 +19,76 @@
 </head>
 <body>
 
-<!-- the real heading, for search engines and screen readers; the visible
-     wordmark is drawn on the canvas so video can be clipped inside its letters -->
-<h1 class="sr-only">GIREESH — Artist, Creative, Storyteller. Welcome to my world.</h1>
+<!-- the real heading, for search engines and screen readers -->
+<h1 class="sr-only">NIDHI — AI & Data Science Engineer, Machine Learning Developer. Welcome to my world.</h1>
+
+<!-- Fixed persistent navigation bar -->
+<header class="hdr" id="hdr">
+  <svg class="hdr__rule" id="hdrRule" aria-hidden="true" preserveAspectRatio="none">
+    <polyline id="hdrRulePath" fill="none" stroke="currentColor" stroke-width="1.25"
+              vector-effect="non-scaling-stroke"/>
+  </svg>
+
+  <a class="hdr__mark" href="#stage" aria-label="Nidhi, home" data-nav="home">
+    <span class="mark-word">NIDHI</span>
+  </a>
+
+  <span class="hdr__div" aria-hidden="true"></span>
+
+  <p class="hdr__roles">
+    <span>AI &amp; Data Science</span><span>Cloud &amp; DevOps</span><span>Full-Stack</span>
+  </p>
+
+  <nav class="hdr__nav" aria-label="Primary">
+    <ul>
+      <li><a href="#stage" class="is-active" data-nav="home">Home</a></li>
+      <li><a href="#aboutModal" data-nav="about">About</a></li>
+      <li><a href="#gallery" data-nav="projects">Projects</a></li>
+      <li><a href="#chrono" data-nav="timeline">Timeline</a></li>
+      <li><a href="#experienceModal" data-nav="experience">Experience</a></li>
+      <li><a href="#contactModal" data-nav="contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <div class="hdr__meta">
+    <span class="hdr__metaLabel">CMRIT · Bengaluru — MMXXVI</span>
+    <span class="hdr__pips" aria-hidden="true"><i></i><i></i><i></i></span>
+  </div>
+
+  <button class="hdr__burger" id="burger" aria-expanded="false" aria-controls="hdrNavMobile">
+    <span aria-hidden="true"></span><span aria-hidden="true"></span>
+    <span class="sr-only">Menu</span>
+  </button>
+</header>
 
 <div class="stage-wrap">
   <canvas id="stage" aria-hidden="true"></canvas>
 
   <!-- ------------------------------------------------------------------ -->
-  <header class="hdr" id="hdr">
-    <svg class="hdr__rule" id="hdrRule" aria-hidden="true" preserveAspectRatio="none">
-      <polyline id="hdrRulePath" fill="none" stroke="currentColor" stroke-width="1.25"
-                vector-effect="non-scaling-stroke"/>
-    </svg>
-
-    <a class="hdr__mark" href="#" aria-label="Gireesh, home">
-      <span class="mark-word">GIREESH</span>
-    </a>
-
-    <span class="hdr__div" aria-hidden="true"></span>
-
-    <p class="hdr__roles">
-      <span>Artist</span><span>Creative</span><span>Storyteller</span>
-    </p>
-
-    <nav class="hdr__nav" aria-label="Primary">
-      <ul>
-        <li><a href="#" class="is-active" data-nav>Home</a></li>
-        <li><a href="#" data-nav>Work</a></li>
-        <li><a href="#" data-nav>About</a></li>
-        <li><a href="#" data-nav>Journal</a></li>
-        <li><a href="#" data-nav>Contact</a></li>
-      </ul>
-    </nav>
-
-    <div class="hdr__meta">
-      <span class="hdr__metaLabel">Portfolio — MMXXVI</span>
-      <span class="hdr__pips" aria-hidden="true"><i></i><i></i><i></i></span>
-    </div>
-
-    <button class="hdr__burger" id="burger" aria-expanded="false" aria-controls="hdrNavMobile">
-      <span aria-hidden="true"></span><span aria-hidden="true"></span>
-      <span class="sr-only">Menu</span>
-    </button>
-  </header>
-
-  <!-- ------------------------------------------------------------------ -->
   <div class="furniture" aria-hidden="true">
     <p class="welcome" id="welcome">
       <b class="welcome__dots">•••</b>
-      <span class="welcome__text">Welcome to my world</span>
+      <span class="welcome__text">AI &amp; DATA SCIENCE ENGINEER</span>
       <b class="welcome__dots">•••</b>
     </p>
 
-    <p class="chip chip--artist" id="chipArtist"><span>•Artist Gireesh•</span></p>
-    <p class="chip chip--legend" id="chipLegend"><span>•Legend•</span></p>
+    <p class="chip chip--artist" id="chipArtist"><span>•Nidhi — AI &amp; Data Science•</span></p>
+    <p class="chip chip--legend" id="chipLegend"><span>•Dept Topper · 9.18 CGPA•</span></p>
 
     <div class="arrows arrows--l" id="arrowsL"></div>
     <div class="arrows arrows--r" id="arrowsR"></div>
-    <!-- only the bottom-right grid remains: the top-left one sat under the
-         navigation and fought with it -->
     <div class="grid-dots grid-dots--br" id="dotsBR"></div>
   </div>
 
   <!-- ------------------------------------------------------------------ -->
   <nav class="menu" id="menu" aria-label="Primary, expanded" hidden>
     <ul>
-      <li><a href="#" class="is-active" data-nav>Home</a></li>
-      <li><a href="#" data-nav>Work</a></li>
-      <li><a href="#" data-nav>About</a></li>
-      <li><a href="#" data-nav>Journal</a></li>
-      <li><a href="#" data-nav>Contact</a></li>
+      <li><a href="#stage" class="is-active" data-nav="home">Home</a></li>
+      <li><a href="#aboutModal" data-nav="about">About &amp; Skills</a></li>
+      <li><a href="#gallery" data-nav="projects">Featured Projects</a></li>
+      <li><a href="#chrono" data-nav="timeline">Timeline &amp; Journey</a></li>
+      <li><a href="#experienceModal" data-nav="experience">Experience &amp; Awards</a></li>
+      <li><a href="#contactModal" data-nav="contact">Contact Me</a></li>
     </ul>
     <p class="menu__tag">••• Welcome to my world •••</p>
   </nav>
@@ -103,35 +103,32 @@
 
   <noscript>
     <div class="fallback">
-      <p>GIREESH</p>
-      <small>This opening is an animated experience. Please enable JavaScript.</small>
+      <p>NIDHI</p>
+      <small>AI &amp; Data Science Engineer · Welcome to my portfolio.</small>
     </div>
   </noscript>
 </div>
 
 <main class="flow">
-  <!-- the hero above is position:fixed, so this reserves its scroll height -->
   <div class="hero-spacer" aria-hidden="true"></div>
 
   <!-- ==================================================================== -->
-  <!-- The creative-universe film itself, played as supplied. All labels and
-       cards are part of the footage; the DOM adds only what a screen reader
-       needs and a veil that breathes over the loop seam. -->
   <section class="universe" id="universe" aria-labelledby="uniTitle">
     <header class="universe__title" id="uniTitle">
       <p class="universe__over">Scene 02</p>
-      <h2 class="universe__name">The Creative<br>Universe</h2>
-      <p class="universe__sub">Tools · Ideas · People · Impact</p>
+      <h2 class="universe__name">The AI &amp; Tech<br>Universe</h2>
+      <p class="universe__sub">Python · Java · Microsoft Azure · CI/CD · Full-Stack · AI/ML</p>
     </header>
     <ul class="sr-only">
-      <li>Figma</li><li>Photoshop</li><li>After Effects</li><li>Premiere Pro</li>
-      <li>Lightroom</li><li>Notion</li><li>Framer</li><li>Webflow</li>
-      <li>Spline</li><li>Claude</li><li>ChatGPT</li><li>Midjourney</li>
+      <li>Python</li><li>Java</li><li>C</li><li>SQL</li><li>JavaScript</li><li>TypeScript</li>
+      <li>Microsoft Azure</li><li>Vercel</li><li>GitHub Actions</li><li>Linux</li>
+      <li>React</li><li>Next.js 15</li><li>Node.js</li><li>Express.js</li><li>Flask</li><li>FastAPI</li>
+      <li>Tailwind CSS</li><li>Convex</li><li>Clerk</li><li>Redis</li><li>BullMQ</li>
+      <li>Prisma ORM</li><li>MongoDB Atlas</li><li>PostgreSQL</li><li>pgvector</li>
+      <li>MySQL</li><li>SQLite</li><li>Celery</li><li>Docker</li>
+      <li>Google Gemini API</li><li>Groq API</li><li>Scikit-learn</li><li>Git</li>
     </ul>
-    <video id="uniFilm" muted playsinline loop preload="metadata"
-           poster="public/media/universe.jpg" aria-hidden="true">
-      <source src="public/media/universe.mp4" type="video/mp4">
-    </video>
+    <img id="uniFilm" src="public/media/universe.jpg" alt="The AI and Tech Universe with Nidhi" draggable="false" aria-hidden="true">
     <div class="universe__veil" id="uniVeil" aria-hidden="true"></div>
   </section>
 
@@ -145,8 +142,8 @@
       </h2>
       <p class="chrono__rail" aria-hidden="true">
         <i></i>
-        <span>Ideas</span><span>Experiences</span><span>People</span>
-        <span>Projects</span><span>Me</span>
+        <span>Foundations</span><span>Exploration</span><span>CMRIT</span>
+        <span>Excellence</span><span>Impact</span><span>Cloud &amp; AI</span>
         <i></i>
       </p>
 
@@ -154,16 +151,14 @@
         Move<br>to travel<br>through time<i></i>
       </p>
       <p class="chrono__note chrono__note--bl" aria-hidden="true">
-        Same<br>curiosity<br>a brighter<br>tomorrow
+        Curiosity<br>Code &amp; ML<br>Real Impact
       </p>
       <p class="chrono__note chrono__note--br" aria-hidden="true">
-        Still<br>designing<br>what's<br>next<i></i>
+        Building<br>Intelligent<br>Systems<i></i>
       </p>
 
       <div class="chrono__deck" id="chronoDeck"></div>
 
-      <!-- the figure's own layer, stacked over the deck: he stands in front
-           of the timeline, looking at his journey -->
       <canvas id="chronoFront" aria-hidden="true"></canvas>
     </div>
   </section>
@@ -181,18 +176,18 @@
 
       <h2 class="g-label g-label--projects" id="galleryTitle">Projects</h2>
       <p class="g-label g-label--ideas" aria-hidden="true">
-        Ideas<br>Interfaces<br>Experiences<br><b>Real Impact</b>
+        Empyrict-AI<br>SmartSplit<br>ReachInbox<br>HirePilot AI<br><b>Whisperpoll AI</b>
       </p>
       <p class="g-label g-label--scroll" aria-hidden="true">
-        Scroll<br>Explore<br>Interact
+        Scroll<br>Explore<br>Click Cards
       </p>
       <p class="g-label g-label--real" aria-hidden="true">
-        Real<br>Projects<br>Real<br>Stories
+        Cloud &amp; DevOps<br>Distributed Systems<br>Agentic AI<br>Full-Stack
       </p>
       <p class="g-label g-label--tomorrow" aria-hidden="true">
-        Designing<br>A Brighter<br>Tomorrow
+        Engineering<br>Intelligent<br>Solutions
       </p>
-      <span class="g-label g-label--num" id="galleryNum" aria-hidden="true">01</span>
+      <span class="g-label g-label--num" id="galleryNum" aria-hidden="true">01 — 06</span>
     </div>
   </section>
 
@@ -201,44 +196,328 @@
 <!-- ====================================================================== -->
 <footer class="fin" id="fin" aria-label="Closing">
   <div class="fin__pin">
-  <h2 class="sr-only">Gireesh</h2>
+  <h2 class="sr-only">Nidhi</h2>
 
   <div class="fin__stage1" id="finStage1">
     <canvas id="finBack" aria-hidden="true"></canvas>
     <canvas id="finMan" aria-hidden="true"></canvas>
 
     <p class="f-cap f-cap--tl" aria-hidden="true">
-      Ideas<br>Designs<br>Experiences<br>Real Impact
+      AI &amp; ML Systems<br>Cloud &amp; CI/CD (Azure)<br>Full-Stack Engineering<br>9.18 CGPA
     </p>
     <blockquote class="f-cap f-cap--quote">
-      &ldquo;Good<br>Design<br>Smokes<br>Louder.&rdquo;
+      &ldquo;Engineering<br>Intelligent Systems.<br>Transforming Data<br>into Real Impact.&rdquo;
     </blockquote>
-    <p class="f-cap f-cap--blw" aria-hidden="true">A<br>Designer&rsquo;s<br>World</p>
+    <p class="f-cap f-cap--blw" aria-hidden="true">AI &amp; Data<br>Science<br>Engineer</p>
     <p class="f-cap f-cap--tr" aria-hidden="true">
-      Same<br>Passion<br>A Brighter<br>Tomorrow
+      CMRIT · Bengaluru<br>Empyrict-AI · SmartSplit<br>ReachInbox · Whisperpoll AI<br>HirePilot AI
     </p>
-    <p class="f-cap f-cap--br" aria-hidden="true">Design<br>Build<br>Explore<br>Repeat</p>
+    <p class="f-cap f-cap--br" aria-hidden="true">Innovate<br>Build<br>Scale<br>Deploy</p>
   </div>
 
   <div class="fin__dim" id="finDim" aria-hidden="true"></div>
 
-  <!-- the second frame of the finale: slides in from the left on scroll.
-       Dormant until its image exists (see boot6's candidate list). -->
   <figure class="fin__frame2" id="finFrame2" aria-hidden="true" hidden>
     <img id="finFrame2Img" alt="" draggable="false" decoding="async">
   </figure>
 
   <div class="fin__bar">
-    <a href="#" data-nav>Contact</a>
+    <button type="button" class="fin__action-btn" id="openContactBtn" aria-label="Open contact modal">Contact Me</button>
     <nav class="fin__soc" aria-label="Social">
-      <a href="#" rel="me">Instagram</a>
-      <a href="#" rel="me">Behance</a>
-      <a href="#" rel="me">LinkedIn</a>
+      <a href="https://www.linkedin.com/in/nidhi-712759360/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="https://github.com/nidhi963292-dotcom" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="mailto:ni23ainds@cmrit.ac.in">Email</a>
     </nav>
-    <small class="fin__c">&copy; 2026 Gireesh &mdash; All rights reserved</small>
+    <small class="fin__c">&copy; 2026 Nidhi &mdash; AI &amp; Data Science Engineer · All rights reserved</small>
   </div>
   </div>
 </footer>
+
+<!-- ====================================================================== -->
+<!-- Interactive HUD Modals -->
+<!-- ====================================================================== -->
+
+<!-- 1. Project Detail Modal -->
+<div class="hud-modal" id="projectModal" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="hud-modal__backdrop" data-close-modal></div>
+  <div class="hud-modal__dialog">
+    <button class="hud-modal__close" data-close-modal aria-label="Close modal">&times;</button>
+    <div class="hud-modal__header">
+      <div class="hud-badge" id="modalProjectTag">Featured Project</div>
+      <h3 class="hud-modal__title" id="modalProjectTitle">Project Title</h3>
+      <p class="hud-modal__subtitle" id="modalProjectSubtitle">Subtitle</p>
+    </div>
+    <div class="hud-modal__body">
+      <div class="hud-section">
+        <h4>System Overview &amp; Architecture</h4>
+        <div id="modalProjectContent" class="hud-content"></div>
+      </div>
+      <div class="hud-section">
+        <h4>Core Technologies</h4>
+        <div class="hud-pills" id="modalProjectPills"></div>
+      </div>
+    </div>
+    <div class="hud-modal__footer">
+      <a href="https://github.com/nidhi963292-dotcom" target="_blank" rel="noopener noreferrer" class="hud-btn hud-btn--primary" id="modalProjectLink">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.1-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
+        <span>View on GitHub</span>
+      </a>
+      <button type="button" class="hud-btn hud-btn--ghost" data-close-modal>Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- 2. About & Profile Modal -->
+<div class="hud-modal" id="aboutModal" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="hud-modal__backdrop" data-close-modal></div>
+  <div class="hud-modal__dialog hud-modal__dialog--wide">
+    <button class="hud-modal__close" data-close-modal aria-label="Close modal">&times;</button>
+    <div class="hud-modal__header">
+      <div class="hud-profile-header">
+        <img src="public/media/nidhi_photo.jpg" alt="Nidhi portrait" class="hud-profile-img">
+        <div>
+          <div class="hud-badge">Profile · Engineering Dossier</div>
+          <h3 class="hud-modal__title">NIDHI</h3>
+          <p class="hud-modal__subtitle">AI &amp; Data Science Undergraduate · Cloud, DevOps &amp; Full-Stack Engineer</p>
+        </div>
+      </div>
+    </div>
+    <div class="hud-modal__body">
+      <div class="hud-section">
+        <h4>Career Objective</h4>
+        <p class="hud-text">
+          Artificial Intelligence and Data Science undergraduate with a CGPA of 9.18 and hands-on experience in AI, machine learning, cloud deployment, CI/CD automation, and full-stack development. Skilled in Python, Java, Linux, SQL, Microsoft Azure, and GitHub Actions, with experience deploying applications on Azure and Vercel. Strong foundation in problem-solving, networking, and backend engineering, with an interest in cloud infrastructure and DevOps.
+        </p>
+      </div>
+
+      <div class="hud-grid-2">
+        <div class="hud-section">
+          <h4>Educational Qualifications</h4>
+          <ul class="hud-timeline-list">
+            <li>
+              <div class="hud-tl-year">2023 – 2027 (Pursuing)</div>
+              <div class="hud-tl-title">B.E. — Artificial Intelligence &amp; Data Science</div>
+              <div class="hud-tl-org">CMR Institute of Technology, Bengaluru</div>
+              <div class="hud-tl-score">CGPA: 9.18 · Department Topper</div>
+            </li>
+            <li>
+              <div class="hud-tl-year">2023</div>
+              <div class="hud-tl-title">12th Standard — Science</div>
+              <div class="hud-tl-org">PM SHRI, Kendriya Vidyalaya MEG &amp; Centre, Bengaluru</div>
+              <div class="hud-tl-score">Percentage: 81.2%</div>
+            </li>
+            <li>
+              <div class="hud-tl-year">2021</div>
+              <div class="hud-tl-title">10th Standard</div>
+              <div class="hud-tl-org">PM SHRI KV Sheopur, MP</div>
+              <div class="hud-tl-score">Percentage: 94.8%</div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="hud-section">
+          <h4>Technical Skills &amp; Stack</h4>
+          <div class="hud-skill-group">
+            <span class="hud-skill-label">Programming Languages</span>
+            <div class="hud-pills">
+              <span>Python</span><span>Java</span><span>C</span><span>SQL</span><span>JavaScript</span><span>TypeScript</span>
+            </div>
+          </div>
+          <div class="hud-skill-group">
+            <span class="hud-skill-label">Cloud &amp; DevOps</span>
+            <div class="hud-pills">
+              <span>Microsoft Azure (App Service, Static Web Apps)</span><span>Vercel</span><span>GitHub Actions</span><span>CI/CD</span><span>Cloud Deployment</span><span>Docker</span>
+            </div>
+          </div>
+          <div class="hud-skill-group">
+            <span class="hud-skill-label">Operating Systems &amp; Networking</span>
+            <div class="hud-pills">
+              <span>Linux</span><span>Windows</span><span>SSH</span><span>HTTP/HTTPS</span><span>DNS</span><span>TCP/IP</span><span>Networking</span>
+            </div>
+          </div>
+          <div class="hud-skill-group">
+            <span class="hud-skill-label">Backend &amp; Web Technologies</span>
+            <div class="hud-pills">
+              <span>Node.js</span><span>Express.js</span><span>Flask</span><span>FastAPI</span><span>REST APIs</span><span>React.js</span><span>Next.js</span><span>Tailwind CSS</span>
+            </div>
+          </div>
+          <div class="hud-skill-group">
+            <span class="hud-skill-label">Databases &amp; Caching</span>
+            <div class="hud-pills">
+              <span>MySQL</span><span>SQLite</span><span>MongoDB Atlas</span><span>PostgreSQL</span><span>pgvector</span><span>Redis</span><span>Convex</span><span>Prisma ORM</span>
+            </div>
+          </div>
+          <div class="hud-skill-group">
+            <span class="hud-skill-label">AI, Tools &amp; Core CS</span>
+            <div class="hud-pills">
+              <span>Git</span><span>GitHub</span><span>Postman</span><span>BullMQ</span><span>Celery</span><span>Google Gemini API</span><span>Groq API</span><span>Scikit-learn</span><span>DSA</span><span>OOP</span><span>DBMS</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-section">
+        <h4>Personal Details</h4>
+        <div class="hud-tags-row">
+          <span class="hud-tag"><strong>Present Address:</strong> #23, 2nd Cross, Harsha Layout, Subbannaiah Palya, Banaswadi, Bengaluru - 560033</span>
+          <span class="hud-tag"><strong>Permanent Address:</strong> Harpurkalan, Deoria, UP - 273304</span>
+          <span class="hud-tag"><strong>Date of Birth:</strong> 31st Dec, 2005</span>
+          <span class="hud-tag"><strong>Gender:</strong> Female</span>
+          <span class="hud-tag"><strong>Nationality:</strong> Indian</span>
+          <span class="hud-tag"><strong>Languages:</strong> Hindi, English</span>
+          <span class="hud-tag"><strong>Hobbies:</strong> Painting, Art</span>
+        </div>
+      </div>
+    </div>
+    <div class="hud-modal__footer">
+      <button type="button" class="hud-btn hud-btn--primary" id="aboutToContactBtn">Get in Touch</button>
+      <button type="button" class="hud-btn hud-btn--ghost" data-close-modal>Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- 3. Experience & Achievements Modal -->
+<div class="hud-modal" id="experienceModal" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="hud-modal__backdrop" data-close-modal></div>
+  <div class="hud-modal__dialog hud-modal__dialog--wide">
+    <button class="hud-modal__close" data-close-modal aria-label="Close modal">&times;</button>
+    <div class="hud-modal__header">
+      <div class="hud-badge">Experience &amp; Achievements</div>
+      <h3 class="hud-modal__title">Professional Journey</h3>
+      <p class="hud-modal__subtitle">Internships, Certifications, Hackathons, Seminars &amp; Honors</p>
+    </div>
+    <div class="hud-modal__body">
+      <div class="hud-section">
+        <h4>Internships</h4>
+        <div class="hud-card">
+          <div class="hud-card__head">
+            <div>
+              <h5>Technical HR — Newton School of Technology</h5>
+              <span class="hud-card__dur">July 2025 &ndash; August 2025</span>
+            </div>
+            <span class="hud-chip">Internship</span>
+          </div>
+          <ul class="hud-bullets">
+            <li>Managed technical screening workflows and evaluation pipelines for cohorts of 50+ engineering applicants weekly.</li>
+            <li>Evaluated candidate code submissions for algorithmic efficiency, code structure, and adherence to system requirements.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="hud-grid-2">
+        <div class="hud-section">
+          <h4>Achievements</h4>
+          <ul class="hud-bullets">
+            <li><strong>Infosys Springboard Internship:</strong> Nominated for the Infosys Springboard Internship Program by the college.</li>
+            <li><strong>FAER Competition:</strong> Engineering project shortlisted for the FAER Competition from college.</li>
+            <li><strong>Department Topper:</strong> Recognized as the Department Topper for outstanding academic performance (<strong>9.18 CGPA</strong>).</li>
+          </ul>
+        </div>
+
+        <div class="hud-section">
+          <h4>Hackathons, Seminars &amp; Workshops</h4>
+          <ul class="hud-bullets">
+            <li><strong>UNLOX Hackathon 2026</strong></li>
+            <li><strong>Acharya Institute of Technology State-Level Srishti Hackathon &amp; Project Expo 2025</strong></li>
+            <li><strong>Odoo x NMIT Hackathon 2025</strong></li>
+            <li><strong>MSME Idea Hackathon 5.0</strong></li>
+            <li><strong>Srujana Hackathon 2025</strong></li>
+            <li><strong>Internal Smart India Hackathon 2024</strong></li>
+            <li><strong>Bengaluru Tech Summit (BTS) 2025</strong></li>
+            <li><strong>Industry Outreach &amp; Exhibition on Drone Application for Indian Air Force</strong></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="hud-section">
+        <h4>Online Courses &amp; Certifications</h4>
+        <div class="hud-pills">
+          <span>Learning Full Stack React — Infosys Springboard (2026)</span>
+          <span>Python for Data Science — Infosys Springboard (2025)</span>
+          <span>Python Course for Beginners — Udemy (2025)</span>
+          <span>Data Structures — Department Level (2024)</span>
+          <span>C Programming Course — Udemy (2024)</span>
+        </div>
+      </div>
+    </div>
+    <div class="hud-modal__footer">
+      <button type="button" class="hud-btn hud-btn--primary" id="expToContactBtn">Connect with Nidhi</button>
+      <button type="button" class="hud-btn hud-btn--ghost" data-close-modal>Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- 4. Contact Modal -->
+<div class="hud-modal" id="contactModal" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="hud-modal__backdrop" data-close-modal></div>
+  <div class="hud-modal__dialog">
+    <button class="hud-modal__close" data-close-modal aria-label="Close modal">&times;</button>
+    <div class="hud-modal__header">
+      <div class="hud-badge">Direct Communication</div>
+      <h3 class="hud-modal__title">Get in Touch</h3>
+      <p class="hud-modal__subtitle">Reach out for opportunities, collaborations, or inquiries.</p>
+    </div>
+    <div class="hud-modal__body">
+      <div class="hud-contact-grid">
+        <div class="hud-contact-card">
+          <span class="hud-contact-icon">&#9993;</span>
+          <div class="hud-contact-info">
+            <span class="hud-contact-label">College Email</span>
+            <a href="mailto:ni23ainds@cmrit.ac.in" class="hud-contact-val">ni23ainds@cmrit.ac.in</a>
+          </div>
+          <button type="button" class="hud-copy-btn" data-copy="ni23ainds@cmrit.ac.in" title="Copy email">Copy</button>
+        </div>
+
+        <div class="hud-contact-card">
+          <span class="hud-contact-icon">&#9993;</span>
+          <div class="hud-contact-info">
+            <span class="hud-contact-label">Personal Email</span>
+            <a href="mailto:nidhi963292@gmail.com" class="hud-contact-val">nidhi963292@gmail.com</a>
+          </div>
+          <button type="button" class="hud-copy-btn" data-copy="nidhi963292@gmail.com" title="Copy email">Copy</button>
+        </div>
+
+        <div class="hud-contact-card">
+          <span class="hud-contact-icon">&#9742;</span>
+          <div class="hud-contact-info">
+            <span class="hud-contact-label">Mobile Number</span>
+            <a href="tel:+919630048512" class="hud-contact-val">+91 9630048512</a>
+          </div>
+          <button type="button" class="hud-copy-btn" data-copy="+919630048512" title="Copy phone">Copy</button>
+        </div>
+
+        <div class="hud-contact-card">
+          <span class="hud-contact-icon">&#9873;</span>
+          <div class="hud-contact-info">
+            <span class="hud-contact-label">Address</span>
+            <span class="hud-contact-val">#23, 2nd Cross, Harsha Layout, Subbannaiah Palya, Banaswadi, Bengaluru - 560033</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-section" style="margin-top: 24px;">
+        <h4>Professional Profiles</h4>
+        <div class="hud-social-buttons">
+          <a href="https://www.linkedin.com/in/nidhi-712759360/" target="_blank" rel="noopener noreferrer" class="hud-soc-link">
+            <span>LinkedIn Profile</span>
+            <svg viewBox="0 0 16 16" width="12" height="12"><path d="M4 12 L12 4 M6 4 H12 V10" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+          </a>
+          <a href="https://github.com/nidhi963292-dotcom" target="_blank" rel="noopener noreferrer" class="hud-soc-link">
+            <span>GitHub Profile</span>
+            <svg viewBox="0 0 16 16" width="12" height="12"><path d="M4 12 L12 4 M6 4 H12 V10" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="hud-modal__footer">
+      <a href="mailto:ni23ainds@cmrit.ac.in" class="hud-btn hud-btn--primary">Send Email</a>
+      <button type="button" class="hud-btn hud-btn--ghost" data-close-modal>Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast for copy actions -->
+<div class="hud-toast" id="hudToast" aria-live="polite">Copied to clipboard!</div>
 
 <script type="module" src="src/main.js"></script>
 </body>

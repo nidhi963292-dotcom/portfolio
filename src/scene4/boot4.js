@@ -1,19 +1,9 @@
-// Scene four's lifecycle: rebuild the reference as living layers, then run
-// the assembly. The environment is canvas (gallery.js); the twelve project
-// cards are DOM buttons wearing sprites cut from the reference itself; the
-// figure is the reference's own pixels, matted. Everything is placed through
-// one fitCover() mapping, so the layers agree to the pixel.
-//
-// Interaction model:
-//   pointer  -> a damped -1..1 pair; the deck yaws a couple of degrees, each
-//               card drifts by its depth (near flanks move most, the far row
-//               least), the figure counters gently, the plate slides opposite
-//   hover    -> the card lifts toward the camera; its siblings ease back
-//   scroll   -> past the intro, the whole universe dollies subtly toward you
+// Scene four's lifecycle: rebuild the reference room as living layers, with
+// strictly Nidhi's 6 resume projects arranged in a symmetric 3D amphitheater.
 
 import { createGL } from '../gl/renderer.js';
 import { Gallery } from './gallery.js';
-import { CARDS, PERSON, PORTRAIT, fitCover } from './layout4.js';
+import { CARDS, PERSON, PORTRAIT } from './layout4.js';
 import { sample4, cardIn, popEase, T4 } from './timeline4.js';
 
 const damp = (v, to, k, dt) => v + (to - v) * (1 - Math.exp(-k * dt));
@@ -37,7 +27,7 @@ export async function initGallery() {
   const labels = [...section.querySelectorAll('.g-label')];
   const num = document.getElementById('galleryNum');
 
-  // ---- cards ---------------------------------------------------------------
+  // ---- 6 project cards -----------------------------------------------------
   // far row surfaces first: entrance order is depth-sorted, back to front
   const order = CARDS.map((c, i) => i)
     .sort((a, b) => CARDS[b].depth - CARDS[a].depth);
@@ -49,14 +39,30 @@ export async function initGallery() {
     el.type = 'button';
     el.className = 'g-card';
     el.dataset.i = String(i);
-    el.setAttribute('aria-label', `Project — ${c.title}`);
+    el.setAttribute('aria-label', `Project ${c.id} — ${c.title}`);
     el.style.setProperty('--tint',
-      `rgba(${c.tint.map((v, k) => k < 3 ? Math.round(v * 255) : v)}, 0.5)`);
+      `rgba(${c.tint.map((v) => Math.round(v * 255)).join(',')}, 0.45)`);
     el.style.zIndex = String(10 + Math.round((1 - c.depth) * 20));
-    el.style.setProperty('--i', String(i));   // float dephasing
-    el.innerHTML = `<span class="g-card__in">`
-      + `<img src="public/projects/${c.id}.png" alt="" `
-      + `draggable="false" loading="eager" decoding="async"></span>`;
+    el.style.setProperty('--i', String(i));
+    const pillsHtml = (c.pills || [])
+      .map((p) => `<span>${p}</span>`)
+      .join('');
+    el.innerHTML = `
+      <span class="g-card__in g-card__hud">
+        <span class="g-card__top">
+          <span class="g-card__idx">${c.id}</span>
+          <span class="g-card__arrow" aria-hidden="true">&#8599;</span>
+        </span>
+        <span class="g-card__title">${c.shortTitle}</span>
+        <span class="g-card__sub">${c.subtitle}</span>
+        <span class="g-card__pills">${pillsHtml}</span>
+      </span>
+    `;
+    el.addEventListener('click', () => {
+      if (typeof window.__openProjectModal === 'function') {
+        window.__openProjectModal(c);
+      }
+    });
     deck.appendChild(el);
     return el;
   });
@@ -80,28 +86,26 @@ export async function initGallery() {
         if (!p) { el.style.display = 'none'; continue; }
         el.style.display = '';
         const cw = p.w * w;
+        const ch = cw * (c.box[3] / c.box[2]);
         el.style.width = `${cw}px`;
+        el.style.height = `${ch}px`;
         el.style.left = `${p.cx * w - cw / 2}px`;
-        el.style.top = `${p.cy * h - (cw * c.box[3] / c.box[2]) / 2}px`;
+        el.style.top = `${p.cy * h - ch / 2}px`;
       } else {
         el.style.display = '';
         el.style.width = `${c.box[2] * f.s}px`;
+        el.style.height = `${c.box[3] * f.s}px`;
         el.style.left = `${c.box[0] * f.s + f.ox}px`;
         el.style.top = `${c.box[1] * f.s + f.oy}px`;
       }
     }
 
-    // the red 01 belongs to the composition, not the viewport corners: it
-    // rides just over the hero screen's top-left, where the reference puts it
     if (num && !portrait) {
-      num.style.left = `${588 * f.s + f.ox}px`;
-      num.style.top = `${46 * f.s + f.oy}px`;
-      num.style.fontSize = `${Math.max(10, 15 * f.s)}px`;
+      num.style.left = `${250 * f.s + f.ox}px`;
+      num.style.top = `${48 * f.s + f.oy}px`;
+      num.style.fontSize = `${Math.max(10, 14 * f.s)}px`;
     }
 
-    // The figure keeps the plate's own cover mapping in EVERY orientation:
-    // he must sit exactly over the hole the extractor filled behind him, or
-    // the fill's soft edge reads as a box around his silhouette.
     person.style.width = `${PERSON.w * f.s}px`;
     person.style.left = `${PERSON.x * f.s + f.ox}px`;
     person.style.top = `${PERSON.y * f.s + f.oy}px`;
@@ -123,7 +127,6 @@ export async function initGallery() {
   }, { passive: true });
   section.addEventListener('pointerleave', () => { ptr.inside = false; });
 
-  // hover: the deck learns something is hot so siblings can ease back
   deck.addEventListener('pointerover', (e) => {
     if (e.target.closest('.g-card')) deck.classList.add('is-hot');
   });
@@ -143,7 +146,6 @@ export async function initGallery() {
     const t = reduced ? T4.live + 2 : (now - state.started) / 1000;
     const s = sample4(t);
 
-    // scroll dolly: progress of the pin through its extra scroll room
     const r = section.getBoundingClientRect();
     const room = section.offsetHeight - window.innerHeight;
     const sp = room > 4 ? Math.min(1, Math.max(0, -r.top / room)) : 0;
@@ -155,7 +157,6 @@ export async function initGallery() {
     gallery.dolly = sp;
     gallery.render(t, s);
 
-    // the deck yaws with the pointer - the "looking around the room" degree
     const live = s.live ? 1 : 0;
     deck.style.transform =
       `rotateY(${(ptr.x * 2.1 * live).toFixed(3)}deg) `
@@ -178,8 +179,6 @@ export async function initGallery() {
         + `scale(${(0.84 + e * 0.16).toFixed(4)})`;
       const op = Math.min(1, Math.max(0, e * 2.4));
       el.style.opacity = op.toFixed(3);
-      // blur -> sharp is part of the pop; cleared once settled so hover and
-      // floating never pay for a live filter
       if (e < 0.995) {
         el.style.filter = `blur(${((1 - Math.min(1, e)) * 7).toFixed(2)}px)`;
       } else if (el.style.filter) {
@@ -187,7 +186,6 @@ export async function initGallery() {
       }
     }
 
-    // the figure: rises into the light after his gallery is mostly up
     const pe = s.person;
     person.style.transform =
       `translate3d(${(ptr.x * -9 * live).toFixed(2)}px, `
@@ -227,7 +225,6 @@ export async function initGallery() {
 
   labels.forEach((el, i) => el.style.setProperty('--li', String(i)));
 
-  // review hook: canvas only (the cards are DOM; screenshot the pane for those)
   window.__shot4 = async (name = 'gallery', at = null) => {
     const t = at !== null ? at : (performance.now() - state.started) / 1000;
     gallery.render(t, sample4(t));

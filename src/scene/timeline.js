@@ -21,17 +21,17 @@ import {
 export const T = {
   heroIn: 0.30,
   heroInDur: 2.05,
-  letters: 2.10,
-  letterStagger: 0.145,
-  letterDur: 1.65,
-  ember: 2.45,
-  welcome: 2.90,
-  artist: 3.18,
-  legend: 3.32,
-  arrows: 3.46,
-  dots: 3.62,
-  header: 4.45,
-  settled: 6.25,
+  letters: 0.45,
+  letterStagger: 0.14,
+  letterDur: 1.55,
+  ember: 0.65,
+  welcome: 1.25,
+  artist: 1.48,
+  legend: 1.62,
+  arrows: 1.76,
+  dots: 1.90,
+  header: 2.20,
+  settled: 3.30,
 };
 
 /** Reveal order: centre outward, so the wordmark grows around the figure. */
@@ -73,7 +73,9 @@ export function sample(t, nLetters, order) {
   }
 
   // ---- atmosphere -------------------------------------------------------
-  const ember = smoothstep(0, 1, span(t, T.ember, T.ember + 2.2));
+  const stage = smoothstep(0, 1, span(t, 0.05, 1.35));
+  const rings = smoothstep(0, 1, span(t, 0.75, 2.05));
+  const ember = smoothstep(0, 1, span(t, T.ember, T.ember + 1.8));
   // a single soft pulse as the wordmark lands: light, not a strobe
   const flash = Math.max(
     0.17 * bell(span(t, T.letters + 0.25, T.letters + 1.25)),
@@ -82,7 +84,7 @@ export function sample(t, nLetters, order) {
   const grain = lerp(0.075, 0.034, smoothstep(0, 1, span(t, 0.2, 3.2)));
 
   return {
-    hero, letters, ember, flash, grain,
+    hero, letters, stage, rings, ember, flash, grain,
     settled: t >= T.settled,
     progress: clamp(t / T.settled),
   };

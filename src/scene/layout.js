@@ -2,7 +2,7 @@
 //
 // Every constant here was measured off the supplied hero artwork rather than
 // eyeballed, so the live page keeps the reference's proportions exactly:
-//   GIREESH ink box   x 3.31% .. 96.75%,  cap top 27.00%, baseline 80.22%
+//   NIDHI ink box     centred, cap top 27.00%, baseline 80.22%
 //   WELCOME strip     centred, y 20.44%
 //   LEGEND chip       x 88.12%, y 26.78%, 10.38% x 4.22%
 //   ARTIST chip       x  1.50%, y 68.78%, 15.00% x 3.67%
@@ -12,11 +12,11 @@
 import { TARGET_RATIO } from './type.js';
 
 export const REF = {
-  wordWidth: 0.9344,     // fraction of viewport width
+  wordWidth: 0.8800,     // fraction of viewport width
   capHeight: 0.5320,     // fraction of viewport height
   vCentre: 0.5361,       // vertical centre of the cap box
-  legend: { x: 0.8812, y: 0.2678, h: 0.0422 },
-  artist: { x: 0.0150, y: 0.6878, h: 0.0367 },
+  legend: { x: 0.8650, y: 0.2678, h: 0.0422 },
+  artist: { x: 0.0200, y: 0.6878, h: 0.0367 },
   dotsBR: { x: 0.9844, y: 0.9500 },
   arrows: { left: 0.0181, right: 0.9750, top: 0.345, bottom: 0.625, count: 5 },
 };

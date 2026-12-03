@@ -1,20 +1,14 @@
-# GIREESH — cinematic portfolio
+# NIDHI — cinematic portfolio
 
-Two scenes so far, both WebGL, no frameworks and no build step.
+Cinematic WebGL interactive portfolio for Nidhi — AI & Data Science undergraduate (9.18 CGPA, Department Topper) at CMRIT Bengaluru, specializing in AI/ML, cloud deployment (Microsoft Azure, Vercel), CI/CD automation, and full-stack engineering.
 
-**Scene 1 — the opening.** Black screen → the man walks out of the dark → the
-GIREESH wordmark materialises behind him → chips, arrows and dots snap into
-place → header draws itself in → the composition settles and breathes.
+**Scene 1 — the opening.** Black screen → the figure walks out of the dark → the NIDHI wordmark materialises behind → chips, arrows and HUD metrics snap into place → header draws itself in → the composition settles and breathes.
 
-**Scene 2 — the creative universe.** The supplied film, played as the section:
-the visitor scrolls into it, it arrives from black, and a veil breathes over
-the 10-second loop point so the wrap is never seen as a cut. Decoding stops
-whenever the section is off screen.
+**Scene 2 — the AI & tech universe.** The film plays as the section: the visitor scrolls into it, it arrives from black, and a veil breathes over the loop point.
 
-**Scene 3 — the time machine.** A warm black room → the timeline rail draws
-itself → a giant clock resolves → six year cards arrive → the floor mechanism
-turns → and then the visitor takes control: moving the cursor swings the clock
-hand across 2021–2026, and whichever year it points at lights up.
+**Scene 3 — the time machine (2021–2026).** A warm black room → the timeline rail draws itself → a giant clock resolves → six milestone cards arrive → the floor mechanism turns → the visitor takes control: moving the cursor swings the clock hand across 2021–2026 milestones.
+
+**Scene 4 — the project universe & HUD modals.** 3D perspective project space featuring strictly Nidhi's 6 resume projects (Empyrict-AI, SmartSplit, ReachInbox, HirePilot AI, and Whisperpoll AI). Click any card to open the interactive engineering breakdown.
 
 ## Run it
 

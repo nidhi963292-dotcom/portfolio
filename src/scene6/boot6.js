@@ -46,8 +46,8 @@ export async function initFinale() {
     // canonical home first, then the naming pattern the reference images
     // use; while the image is absent each miss logs one benign 404
     const candidates = [
-      'footer%202nd%20image.jpg',
       'public/fin/frame2.jpg',
+      'footer%202nd%20image.jpg',
       'Footer%20image%202.jpg',
     ];
     (function tryNext(i) {

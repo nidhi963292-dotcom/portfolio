@@ -1,27 +1,22 @@
-// The compositor.
+// The compositor (typography-led hero without foreground figure).
 //
 // Draw order, back to front:
-//   1  plate        mottled black, vignette, red ember behind the wordmark
-//   2  letters      seven quads sharing one glyph atlas
-//   3  shadow       his darkness falling ON the letters he stands in front of
-//   4  hero figure  the walking man - the only clip in the piece, nearest camera
-//   5  post         grain, vignette, pulse
-//
-// He is the main character, so he is the front-most element: where his body
-// crosses a letter, his body wins. The wordmark is the environment behind him.
-// The shadow between the two layers is what stops him reading as a cut-out
-// pasted on top - it is the only cue that says he is standing in that space.
-//
-// Everything is premultiplied, so a single blend mode covers the whole frame.
+//   1  plate         crimson-obsidian studio, spotlight, smoke, 3D floor rings
+//   2  back orbit    3D holographic crimson rings + embers behind the wordmark
+//   3  letters       five quads sharing the NIDHI glyph atlas
+//   4  front orbit   3D holographic rings + embers wrapping in front
+//   5  post          film grain, flash, vignette
 
 import {
   createGL, program, unitQuad, texture, upload, bind, loadImage,
 } from './renderer.js';
 import {
-  VERT, FRAG_BG, FRAG_LETTER, FRAG_FIGURE, FRAG_SHADOW, FRAG_POST,
+  VERT, VERT_ORBIT, VERT_EMBER,
+  FRAG_BG, FRAG_LETTER, FRAG_ORBIT, FRAG_EMBER, FRAG_POST,
 } from './shaders.js';
+import { orbitStrip, emberPoints } from './hero3d.js';
 
-const INK = [0.871, 0.106, 0.110];    // #DE1B1C, sampled from the artwork
+const INK = [0.871, 0.106, 0.110];    // #DE1B1C
 
 export class Stage {
   constructor(canvas) {
@@ -32,27 +27,29 @@ export class Stage {
 
     const gl = this.gl;
     this.quad = unitQuad(gl);
+    this.orbit = orbitStrip(gl, 144);
+    this.embers = emberPoints(gl, 64);
     this.progs = {
       bg: program(gl, VERT, FRAG_BG, 'bg'),
       letter: program(gl, VERT, FRAG_LETTER, 'letter'),
-      figure: program(gl, VERT, FRAG_FIGURE, 'figure'),
-      shadow: program(gl, VERT, FRAG_SHADOW, 'shadow'),
+      orbit: program(gl, VERT_ORBIT, FRAG_ORBIT, 'orbit'),
+      ember: program(gl, VERT_EMBER, FRAG_EMBER, 'ember'),
       post: program(gl, VERT, FRAG_POST, 'post'),
     };
     this.tex = {
       glyph: texture(gl),
       grunge: texture(gl, { wrap: 'repeat' }),
       grain: texture(gl, { wrap: 'repeat' }),
-      hero: texture(gl),
     };
     this.maxTexture = gl.getParameter(gl.MAX_TEXTURE_SIZE);
     this.res = [1, 1];
     this.word = null;
     this.layout = null;
     this.parallax = { x: 0, y: 0 };
+    this.motion = 1;
     // exposed so the distressing can be dialled in against the reference art
-    this.wear = 0.44;
-    this.wearGain = 2.1;
+    this.wear = 0.28;
+    this.wearGain = 1.65;
     this.wearScale = 5.6;
   }
 
@@ -107,46 +104,48 @@ export class Stage {
     ];
   }
 
-  render(state, time, clips) {
+  render(state, time) {
     if (!this.ok || !this.word || !this.layout) return;
     const gl = this.gl;
     const [W, H] = this.res;
     const dpr = this.layout.dpr;
     const aspect = W / H;
-    gl.bindVertexArray(this.quad);
+    const { hero, w, h } = this.layout;
 
     gl.clearColor(0, 0, 0, 1);
     gl.clear(gl.COLOR_BUFFER_BIT);
 
     const px = this.parallax.x;
     const py = this.parallax.y;
+    const tAnim = this.motion ? time : 0;
 
-    // ---- 1 plate --------------------------------------------------------
+    // ---- 1 themed atmospheric studio plate ------------------------------
+    gl.bindVertexArray(this.quad);
     {
       const p = this.progs.bg;
       gl.useProgram(p.p);
       gl.uniform1i(p.u.uGrain, bind(gl, this.tex.grain, 0));
-      gl.uniform1f(p.u.uTime, time);
+      gl.uniform1f(p.u.uTime, tAnim);
       gl.uniform1f(p.u.uEmber, state.ember);
+      gl.uniform1f(p.u.uStage, state.stage ?? 1);
       gl.uniform1f(p.u.uAspect, aspect);
       gl.uniform2f(p.u.uEmberAt, this.layout.ember.x, this.layout.ember.y);
+      gl.uniform2f(p.u.uFloorAt, hero.cx / w, hero.feet / h);
+      gl.uniform2f(p.u.uPar, px, py);
       this._quad(p, [0, 0, W, H]);
     }
 
-    // he is the nearest thing to camera, so under the pointer he travels
-    // further than the wordmark behind him
-    const heroSkew = [px * 30 * dpr, py * 18 * dpr];
-    const geo = this._heroGeometry(clips.hero, state.hero);
+    // ---- 2 back 3D orbital rings & embers -------------------------------
+    this._drawOrbitAndEmbers(-1.0, state.rings ?? 1, tAnim, px, py);
 
-    // ---- 2 letters ------------------------------------------------------
+    // ---- 3 NIDHI letters ------------------------------------------------
+    gl.bindVertexArray(this.quad);
     {
       const p = this.progs.letter;
       gl.useProgram(p.p);
       gl.uniform1i(p.u.uGlyph, bind(gl, this.tex.glyph, 0));
       gl.uniform1i(p.u.uGrunge, bind(gl, this.tex.grunge, 1));
       gl.uniform3f(p.u.uInk, INK[0], INK[1], INK[2]);
-      // the distressed surface is sampled in SCREEN space so it reads as one
-      // continuous worn sheet across all seven letters, not seven tiles
       gl.uniform2f(p.u.uGrungeScale, aspect * this.wearScale, this.wearScale);
       gl.uniform2f(p.u.uGrungeOffset, 0.12, 0.31);
       gl.uniform1f(p.u.uWear, this.wear);
@@ -163,20 +162,20 @@ export class Stage {
         gl.uniform1f(p.u.uSoften, s.soften * 0.026 * (L.v1 - L.v0));
         gl.uniform1f(p.u.uEdgeLight, s.edge);
         this._quad(p, r, [L.u0, L.v0, L.u1 - L.u0, L.v1 - L.v0],
-          [px * 14 * dpr, lift + py * 9 * dpr]);
+          [px * 12 * dpr, lift + py * 8 * dpr]);
       }
     }
 
-    // ---- 3 + 4 the walking man, in front of the wordmark ----------------
-    this._heroShadow(geo, state.hero, heroSkew);
-    this._heroFigure(clips.hero, geo, state.hero, heroSkew);
+    // ---- 4 front 3D orbital rings & embers ------------------------------
+    this._drawOrbitAndEmbers(1.0, state.rings ?? 1, tAnim, px, py);
 
     // ---- 5 post ---------------------------------------------------------
+    gl.bindVertexArray(this.quad);
     {
       const p = this.progs.post;
       gl.useProgram(p.p);
       gl.uniform1i(p.u.uGrain, bind(gl, this.tex.grain, 0));
-      gl.uniform1f(p.u.uTime, time);
+      gl.uniform1f(p.u.uTime, tAnim);
       gl.uniform1f(p.u.uAmount, state.grain);
       gl.uniform1f(p.u.uAspect, aspect);
       gl.uniform1f(p.u.uFlash, state.flash);
@@ -185,80 +184,56 @@ export class Stage {
     gl.bindVertexArray(null);
   }
 
-  /**
-   * Where the figure lands, in device pixels.
-   *
-   * Anchored by the SUBJECT box from the baked track rather than by the video
-   * rectangle, so his feet stay planted and his height stays constant even
-   * though he grows through the shot as he walks toward the camera.
-   */
-  _heroGeometry(clip, st) {
-    if (!clip || !clip.ready || st.opacity <= 0.001) return null;
-    const dpr = this.layout.dpr;
-    const { hero } = this.layout;
-    const box = clip.box();
-    const subH = Math.max(box[3] - box[1], 1e-3);
-    const subCX = (box[0] + box[2]) * 0.5;
-
-    const wantH = hero.h * dpr * st.scale;
-    const quadH = wantH / subH;
-    const quadW = quadH * (clip.w / clip.h);
-    return {
-      wantH,
-      rect: [
-        hero.cx * dpr - quadW * subCX,
-        (hero.feet * dpr + st.dy * wantH) - quadH * box[3],
-        quadW,
-        quadH,
-      ],
-    };
-  }
-
-  /** His darkness, cast onto the wordmark he is standing in front of. */
-  _heroShadow(geo, st, skew) {
-    if (!geo) return;
+  _drawOrbitAndEmbers(pass, opacity, time, px, py) {
+    if (opacity <= 0.002) return;
     const gl = this.gl;
-    const dpr = this.layout.dpr;
-    const { hero } = this.layout;
-    const p = this.progs.shadow;
-    gl.useProgram(p.p);
-    gl.uniform1f(p.u.uOpacity, 0.46 * st.shadow);
-    gl.uniform2f(p.u.uFalloff, 0.30, 0.46);
-    const sw = geo.wantH * 0.50;
-    const sh = geo.wantH * 0.60;
-    this._quad(p, [hero.cx * dpr - sw / 2 + skew[0] * 0.55,
-      hero.feet * dpr - sh, sw, sh]);
-  }
+    const { hero, ember, w, h, dpr } = this.layout;
+    const aspect = w / h;
 
-  _heroFigure(clip, geo, st, skew) {
-    if (!geo) return;
-    const gl = this.gl;
-    if (clip.poll()) upload(gl, this.tex.hero, clip.el);
+    gl.blendFunc(gl.ONE, gl.ONE);
 
-    const p = this.progs.figure;
-    gl.useProgram(p.p);
-    gl.uniform1i(p.u.uClip, bind(gl, this.tex.hero, 0));
-    gl.uniform1i(p.u.uGrunge, bind(gl, this.tex.grunge, 1));
-    gl.uniform1i(p.u.uMask, bind(gl, this.tex.glyph, 2));
-    gl.uniform1f(p.u.uUseMask, 0);
-    gl.uniform4f(p.u.uMaskUV, 0, 0, 1, 1);
-    gl.uniform2f(p.u.uTexel, 0.5 / (clip.w * 2), 0.5 / clip.h);
-    gl.uniform1f(p.u.uOpacity, st.opacity * clip.seamFade());
-    gl.uniform1f(p.u.uReveal, st.reveal);
-    // his shoes dissolve into the dark instead of ending on a hard edge, which
-    // also disposes of the floor highlight the key could not fully remove
-    gl.uniform1f(p.u.uFeetFade, 0.085);
-    gl.uniform1f(p.u.uTopFade, 0.012);
-    gl.uniform1f(p.u.uExposure, 1.24);
-    gl.uniform1f(p.u.uLift, 1.35);
-    // standing in front of a wall of red, the bounce onto his silhouette is
-    // physically motivated - it is what ties him into the frame
-    gl.uniform1f(p.u.uRimRed, 0.30);
-    gl.uniform1f(p.u.uContrast, 1.13);
-    gl.uniform1f(p.u.uDesat, 0.2);
-    gl.uniform1f(p.u.uFloorY, 0.845);
-    const { word, h } = this.layout;
-    gl.uniform2f(p.u.uBand, word.y / h, (word.y + word.h) / h);
-    this._quad(p, geo.rect, [0, 0, 1, 1], skew);
+    // Two tilted 3D holographic crimson rings orbiting the NIDHI wordmark
+    const cx = ember.x;
+    const cy = ember.y;
+    const baseRx = (hero.h * 0.56) / h;
+    const baseRy = (hero.h * 0.16) / h;
+
+    const rings = [
+      { cy: cy - 0.01, rx: baseRx, ry: baseRy, tiltA: 0.30, tiltB: -0.14, spin: 0.38, hw: 0.0080, phase: 0.0, op: 0.72 },
+      { cy: cy + 0.05, rx: baseRx * 0.88, ry: baseRy * 0.90, tiltA: -0.26, tiltB: 0.16, spin: -0.30, hw: 0.0065, phase: 2.1, op: 0.56 },
+    ];
+
+    gl.bindVertexArray(this.orbit.vao);
+    const pr = this.progs.orbit;
+    gl.useProgram(pr.p);
+    gl.uniform1f(pr.u.uAspect, aspect);
+    gl.uniform1f(pr.u.uTime, time);
+    gl.uniform1f(pr.u.uPass, pass);
+    gl.uniform2f(pr.u.uPar, px, py);
+
+    for (const r of rings) {
+      gl.uniform2f(pr.u.uCenter, cx, r.cy);
+      gl.uniform2f(pr.u.uRadius, r.rx, r.ry);
+      gl.uniform1f(pr.u.uTiltA, r.tiltA);
+      gl.uniform1f(pr.u.uTiltB, r.tiltB);
+      gl.uniform1f(pr.u.uSpin, r.spin);
+      gl.uniform1f(pr.u.uHalfWidth, r.hw);
+      gl.uniform1f(pr.u.uPhase, r.phase);
+      gl.uniform1f(pr.u.uOpacity, opacity * r.op);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, this.orbit.count);
+    }
+
+    // Floating 3D embers
+    gl.bindVertexArray(this.embers.vao);
+    const pe = this.progs.ember;
+    gl.useProgram(pe.p);
+    gl.uniform1f(pe.u.uTime, time);
+    gl.uniform1f(pe.u.uDpr, dpr);
+    gl.uniform2f(pe.u.uPar, px, py);
+    gl.uniform1f(pe.u.uPass, pass);
+    gl.uniform1f(pe.u.uOpacity, opacity * 0.72);
+    gl.drawArrays(gl.POINTS, 0, this.embers.count);
+
+    gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
   }
 }

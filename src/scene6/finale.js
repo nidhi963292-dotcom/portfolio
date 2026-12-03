@@ -27,8 +27,8 @@ export class Finale {
     this.texB = { plate: texture(glB), grain: texture(glB, { wrap: 'repeat' }) };
     this.texF = { man: texture(glF), grain: texture(glF, { wrap: 'repeat' }) };
     this.par = { x: 0, y: 0 };
-    // the man's box in frame px, from fin.json - set by boot6
-    this.manBox = [580, 170, 450, 730];
+    // Nidhi's portrait box in frame px, from fin.json - set by boot6
+    this.manBox = [485, 140, 629, 760];
   }
 
   async load() {

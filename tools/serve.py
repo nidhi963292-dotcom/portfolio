@@ -11,6 +11,9 @@ import os
 import socketserver
 import sys
 
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+os.chdir(ROOT)
+
 PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 5173
 SHOT_DIR = os.environ.get("SHOT_DIR", "shots")
 
